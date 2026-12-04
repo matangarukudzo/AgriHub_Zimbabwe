@@ -7,6 +7,7 @@ import streamlit as st
 import plotly.graph_objects as go
 from PIL import Image
 from forecasting import load_prices, monthly_series, compare_models
+from theme import add_scene
 
 ICON = Image.open("assets/favicon.png") if os.path.exists("assets/favicon.png") else "🌽"
 st.set_page_config(page_title="AgriPrice Advisor Zimbabwe", page_icon=ICON, layout="wide")
@@ -79,6 +80,7 @@ section[data-testid="stSidebar"] > div {{background: {theme['side']} !important;
 .rec.sell {{background: #fff3e0; border-color: #ef6c00; color: #8a3f00 !important;}}
 .rec small {{display: block; font-size: .9rem; margin-top: 4px;}}
 </style>""", unsafe_allow_html=True)
+add_scene(dark=dark)
 
 if os.path.exists("assets/maize_bg.jpg"):
     st.image("assets/maize_bg.jpg", use_container_width=True)
