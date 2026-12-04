@@ -1,7 +1,8 @@
 import streamlit as st
 from theme import apply_theme
 
-apply_theme("AgriHub Zimbabwe", "One platform to plan, grow, harvest, sell and finance, built for Zimbabwean farmers.", "🌾")
+apply_theme("AgriHub Zimbabwe", "One platform to plan, grow, harvest, sell and finance, built for Zimbabwean farmers.", "🌾",
+            chips=["9 farm tools", "WFP price data", "Live climate data", "EN · Shona · Ndebele"])
 
 GROUPS = {
     "1. Plan": [
@@ -26,8 +27,9 @@ GROUPS = {
 }
 for stage, tools in GROUPS.items():
     st.subheader(stage)
-    for path, name, icon, desc in tools:
-        with st.container(border=True):
+    cols = st.columns(min(len(tools), 3))
+    for col, (path, name, icon, desc) in zip(cols, tools):
+        with col.container(border=True):
             st.page_link(path, label=f"**{name}**", icon=icon)
             st.caption(desc)
 
